@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Special New Year Surprise ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding: 35px 20px;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.screen.active {
+    display: flex;
+}
+
+h1 {
+    color: #e7bd63;
+    font-size: 32px;
+    margin-bottom: 22px;
+    text-shadow: 0 0 15px #b88635;
+}
+
+p {
+    font-size: 18px;
+    line-height: 1.8;
+    color: #f4e6d0;
+    max-width: 550px;
+    margin: 10px auto;
+}
+
+.heart {
+    color: #ff3158;
+    font-size: 65px;
+    animation: beat 1s infinite alternate;
+    margin: 20px;
+}
+
+@keyframes beat {
+    to { transform: scale(1.2); }
+}
+
+button {
+    background: linear-gradient(45deg, #b88635, #ffe09a);
+    color: #160d05;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 30px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 25px;
+    box-shadow: 0 0 15px #b88635;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.gift {
+    font-size: 90px;
+    margin: 25px;
+    animation: float 2s infinite alternate;
+}
+
+@keyframes float {
+    to { transform: translateY(-15px); }
+}
+
+.message-box {
+    border: 1px solid #b88635;
+    border-radius: 20px;
+    padding: 30px 20px;
+    max-width: 550px;
+    background: #15100d;
+    box-shadow: 0 0 25px #6d451c;
+}
+
+.small {
+    color: #ff6680;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.heart-fall {
+    position: fixed;
+    top: -20px;
+    color: #ff3158;
+    animation: fall 5s linear forwards;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+footer {
+    color: #b99b65;
+    margin-top: 25px;
+    font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SCREEN 1 -->
+<section class="screen active" id="screen1">
+    <div class="heart">❤️</div>
+    <h1>A Special Surprise For You</h1>
+    <p>
+        Naye saal ki shuruaat ek chhote se surprise ke saath...
+        <br>
+        Aapke liye kuch special banaya hai!
+    </p>
+    <button onclick="nextScreen(2)">Open My Surprise 🎁</button>
+</section>
+
+<!-- SCREEN 2 -->
+<section class="screen" id="screen2">
+    <h1>A Little Gift For You</h1>
+    <div class="gift">🎁</div>
+    <p>
+        Is gift ke andar kuch beautiful wishes,
+        special memories aur dher saari happiness hai.
+    </p>
+    <button onclick="nextScreen(3)">Open The Gift ❤️</button>
+</section>
+
+<!-- SCREEN 3 -->
+<section class="screen" id="screen3">
+    <div class="heart">💖</div>
+    <h1>Dear Special Person</h1>
+    <p>
+        Aap meri life ke un special logon mein se hain
+        jinki presence har din ko thoda aur beautiful bana deti hai.
+        <br><br>
+        Aapki smile, aapki baatein aur aapka saath
+        mere liye bahut precious hai.
+        <br><br>
+        Thank you for being a beautiful part of my life!
+    </p>
+    <button onclick="nextScreen(4)">Read My Wishes ✨</button>
+</section>
+
+<!-- SCREEN 4 -->
+<section class="screen" id="screen4">
+    <h1>Some Special Wishes ❤️</h1>
+    <div class="message-box">
+        <p class="small" id="count">Message 1 of 5</p>
+        <p id="message"></p>
+    </div>
+    <button id="nextButton" onclick="nextMessage()">Next Message ➜</button>
+</section>
+
+
+<!-- LOVE YOU SECTION -->
+<section class="screen" id="screenLove">
+    <div class="heart">❤️</div>
+    <h1>One Last Thing...</h1>
+
+    <div class="message-box">
+        <h1>I LOVE YOU ❤️</h1>
+        <p>
+            Pata nahi words mein kaise bataun,
+            lekin aap mere liye bahut special hain.
+            <br><br>
+            Aapki smile meri favourite hai,
+            aur aapki happiness mere liye bahut important hai.
+            <br><br>
+            Bas itna kehna hai...
+            I LOVE YOU SO MUCH RAM !! 💗
+        </p>
+    </div>
+
+    <button onclick="nextScreen(5)">
+        My New Year Wish ✨
+    </button>
+</section>
+
+
+<!-- SCREEN 5 -->
+<section class="screen" id="screen5">
+    <div class="heart">❤️</div>
+    <h1>Happy New Year 2027!</h1>
+    <p>
+        May this new year bring lots of happiness,
+        success, peace and beautiful moments.
+        <br><br>
+        Har din naye smiles laaye,
+        har dream poora hone ki taraf badhe
+        aur life hamesha beautiful bani rahe.
+        <br><br>
+        Wishing you a wonderful 2027! ❤️
+    </p>
+    <h1>With Best Wishes ✨</h1>
+    <footer>Made with lots of care ❤️</footer>
+</section>
+
+<script>
+let currentMessage = 0;
+
+const messages = [
+    "Aapki presence meri life ko aur special banati hai. ❤️",
+    "I hope aapka har din happiness aur smiles se bhara rahe. ✨",
+    "Thank you for all the beautiful moments and memories. 💖",
+    "May we create many more lovely memories in this new year. 🌹",
+    "Aap hamesha khush rahein, healthy rahein aur life mein successful banein. ❤️"
+];
+
+function nextScreen(number) {
+    document.querySelectorAll(".screen").forEach(screen => {
+        screen.classList.remove("active");
+    });
+
+    document.getElementById("screen" + number).classList.add("active");
+
+    if (number === 4) {
+        showMessage();
+    }
+
+    if (number === 5) {
+        createHearts();
+    }
+}
+
+function showMessage() {
+    document.getElementById("message").innerText =
+        messages[currentMessage];
+
+    document.getElementById("count").innerText =
+        "Message " + (currentMessage + 1) + " of " + messages.length;
+
+    document.getElementById("nextButton").innerText =
+        currentMessage === messages.length - 1
+        ? "Final Surprise ❤️"
+        : "Next Message ➜";
+}
+
+function nextMessage() {
+    if (currentMessage < messages.length - 1) {
+        currentMessage++;
+        showMessage();
+    } else {
+        nextScreen("Love");
+    }
+}
+
+function createHearts() {
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart-fall";
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDelay = Math.random() * 3 + "s";
+        heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 6000);
+    }
+}
+</script>
+
+</body>
+</html>
